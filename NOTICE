@@ -1,0 +1,13 @@
+swift-multipart
+Copyright (c) 2026 The bare-swift Project Authors.
+
+This product is licensed under the Apache License, Version 2.0, with LLVM
+exceptions. See LICENSE for details.
+
+This is a native bare-swift package; it is not derived from any upstream
+Rust crate. Implements RFC 7578 (Returning Values from Forms:
+multipart/form-data) directly, with Content-Disposition header parsing
+per RFC 6266.
+
+RFC 7578: https://www.rfc-editor.org/rfc/rfc7578.html
+RFC 6266: https://www.rfc-editor.org/rfc/rfc6266.html
