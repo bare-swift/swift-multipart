@@ -11,7 +11,7 @@ import Bytes
 /// **Boundary detection is byte-level**, not text-level — bodies may
 /// contain arbitrary binary data (file uploads). RFC 7578 § 4.1 says
 /// the boundary string must be unique enough not to appear inside any
-/// part's body or headers; v0.1 trusts that constraint.
+/// part's body or headers; the parser trusts that constraint.
 enum Parser {
     static func parse(_ body: Bytes, boundary: String) throws(MultipartError) -> [Multipart.Part] {
         let raw = body.storage
@@ -96,7 +96,7 @@ enum Parser {
             // Liberal accept: anything printable ASCII except whitespace.
             // RFC 2046 specifies `bcharsnospace = DIGIT / ALPHA / "'" /
             //   "(" / ")" / "+" / "_" / "," / "-" / "." / "/" / ":" /
-            //   "=" / "?"`. v0.1 is permissive.
+            //   "=" / "?"`. This check is more permissive.
             if byte < 0x21 || byte > 0x7E { return [] }
             bytes.append(byte)
         }
@@ -106,7 +106,7 @@ enum Parser {
     /// Find `needle` in `haystack[from...]` and return its starting
     /// offset, or nil if not found. Boyer-Moore would be faster but
     /// boundary needles are short (~20–70 bytes) and the corpus is one
-    /// HTTP body — naive scan is fine for v0.1.
+    /// HTTP body — a naive scan is fine.
     static func findSubsequence(
         _ haystack: ContiguousArray<UInt8>,
         _ needle: [UInt8],

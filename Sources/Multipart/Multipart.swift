@@ -27,12 +27,12 @@ import Bytes
 /// }
 /// ```
 ///
-/// **v0.1 scope:** form-data semantics specifically. Each part is expected
+/// **Scope:** form-data semantics specifically. Each part is expected
 /// to carry a `Content-Disposition: form-data; name="..."` header per
 /// RFC 7578 § 4.2. Bodies arriving as `multipart/mixed` or other multipart
 /// subtypes parse structurally but the form-data convenience accessors
 /// (``Part/name``, ``Part/filename``) return `nil` if the disposition
-/// doesn't match. v0.2 may generalize.
+/// doesn't match.
 public enum Multipart: Sendable {
     /// Parse a multipart body using the given boundary string. The boundary
     /// is the inner value (no leading `--`); typical lengths are 16–70 chars.
