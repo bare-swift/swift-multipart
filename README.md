@@ -9,7 +9,7 @@ Part of the [bare-swift](https://github.com/bare-swift) ecosystem.
 Add to your `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/bare-swift/swift-multipart.git", from: "0.2.0")
+.package(url: "https://github.com/bare-swift/swift-multipart.git", from: "1.0.0")
 ```
 
 Then depend on the `Multipart` product:
@@ -43,7 +43,7 @@ for part in parts {
 
 ## Scope
 
-`swift-multipart` v0.1 implements RFC 7578 multipart/form-data:
+`swift-multipart` implements RFC 7578 multipart/form-data:
 
 - **Boundary scanning** — byte-level transparent; bodies may contain arbitrary binary data.
 - **Per-part headers** — names lowercased for case-insensitive lookup; values preserved verbatim.
@@ -60,14 +60,14 @@ Public API:
 
 ## Dependencies
 
-- `swift-bytes` 0.1.0 — input/output buffer.
-- `swift-mime` 0.1.0 — for callers to parse the `Content-Type` header and extract the boundary parameter.
+- `swift-bytes` 1.0 — input/output buffer.
+- `swift-mime` 1.0 — for callers to parse the `Content-Type` header and extract the boundary parameter.
 
-## Out of scope for v0.1
+## Out of scope
 
-- **Streaming parser** — v0.1 takes a single full Bytes input. v0.2 may add an incremental / `AsyncSequence` API.
-- **Other multipart subtypes** (`multipart/mixed`, `multipart/byteranges`, `multipart/alternative`). v0.1 narrows to form-data semantics; the parser machinery generalises if needed in v0.2.
-- **RFC 5987 `filename*` (encoded-extension parameter values)**. v0.1 reads only the basic `filename="..."` form.
+- **Streaming parser** — `parse` takes a single full `Bytes` input. A later minor release may add an incremental API.
+- **Other multipart subtypes** (`multipart/mixed`, `multipart/byteranges`, `multipart/alternative`). The accessors narrow to form-data semantics; the parser machinery would generalise if needed.
+- **RFC 5987 `filename*` (encoded-extension parameter values)**. Only the basic `filename="..."` form is read.
 - `Codable` bridging — same Foundation-free / non-Codable differentiator as the rest of the ecosystem.
 
 ## Documentation

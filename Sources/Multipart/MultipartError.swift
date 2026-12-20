@@ -2,6 +2,9 @@
 // Copyright (c) 2026 The bare-swift Project Authors.
 
 /// Errors thrown by ``Multipart/parse(_:boundary:)``.
+///
+/// This enum is not frozen: a later minor release may add cases. Include a
+/// `default:` case when you `switch` over it.
 public enum MultipartError: Error, Equatable, Sendable {
     /// Boundary string was empty or contained characters not allowed in
     /// RFC 2046 boundary values.

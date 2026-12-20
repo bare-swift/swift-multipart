@@ -34,7 +34,7 @@ for part in parts {
 
 The parser is **byte-level transparent** — bodies may contain arbitrary
 binary data (file uploads). RFC 7578 § 4.1 says the boundary must be
-unique enough not to appear inside any part's body or headers; v0.1
+unique enough not to appear inside any part's body or headers; the parser
 trusts that constraint.
 
 ## Topics
